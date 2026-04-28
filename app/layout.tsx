@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-black text-white antialiased`}>
+      <body className={`${inter.className} bg-white text-zinc-900 antialiased`}>
         <CartProvider>
           <Navbar />
           <main className="min-h-screen">

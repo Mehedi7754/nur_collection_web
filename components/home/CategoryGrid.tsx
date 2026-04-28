@@ -14,37 +14,37 @@ const categories = [
   {
     name: "PANJABI",
     slug: "panjabi",
-    image: "/assets/images/catagory1.png",
+    image: "/assets/images/catagory1.jpeg",
   },
   {
     name: "SHIRT",
     slug: "shirt",
-    image: "/assets/images/catagory2.png",
+    image: "/assets/images/catagory2.jpeg",
   },
   {
     name: "T-SHIRT",
     slug: "t-shirt",
-    image: "/assets/images/catagory3.png",
+    image: "/assets/images/catagory3.jpeg",
   },
   {
     name: "POLO SHIRT",
     slug: "polo",
-    image: "/assets/images/catagory4.png",
+    image: "/assets/images/catagory4.jpeg",
   },
   {
     name: "PANT & TROUSER",
     slug: "pant",
-    image: "/assets/images/catagory5.png",
+    image: "/assets/images/catagory5.jpeg",
   },
   {
     name: "WOMAN DRESS",
     slug: "woman-dress",
-    image: "/assets/images/catagory6.png",
+    image: "/assets/images/catagory6.jpeg",
   },
   {
     name: "BABY DRESS",
     slug: "baby-dress",
-    image: "/assets/images/catagory7.png",
+    image: "/assets/images/catagory7.jpeg",
   },
 ];
 

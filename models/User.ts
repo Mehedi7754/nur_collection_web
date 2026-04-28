@@ -13,6 +13,14 @@ const UserSchema = new Schema(
       zipCode: String,
       country: String,
     },
+    cart: [
+      {
+        product: { type: Schema.Types.ObjectId, ref: "Product" },
+        quantity: { type: Number, default: 1 },
+        size: String,
+        color: String,
+      }
+    ],
   },
   { timestamps: true }
 );

@@ -6,19 +6,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingCart, User, Menu, X, Search, ChevronDown, Phone } from "lucide-react";
 import Image from "next/image";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import { useCart } from "@/hooks/useCart";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [user, setUser] = useState<any>(null);
   const pathname = usePathname();
   const router = useRouter();
+  const { cartCount } = useCart();
 
   const handleSearch = (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -35,6 +32,20 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Check auth status
+  useEffect(() => {
+    async function checkAuth() {
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        setUser(data.user || null);
+      } catch {
+        setUser(null);
+      }
+    }
+    checkAuth();
+  }, [pathname]);
+
   const categories = [
     { name: "Shirt", href: "/shop?category=shirt" },
     { name: "T-Shirt", href: "/shop?category=t-shirt" },
@@ -46,10 +57,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className={cn(
-      "fixed top-0 w-full z-50 bg-white transition-all duration-300",
-      scrolled ? "shadow-md" : "border-b border-gray-100"
-    )}>
+    <nav className={`fixed top-0 w-full z-50 bg-white transition-all duration-300 ${scrolled ? "shadow-md" : "border-b border-gray-100"}`}>
       {/* Row A: Top Header */}
       <div className="border-b border-gray-50">
         <div className="container-wide h-20 flex items-center justify-between gap-8">
@@ -62,6 +70,7 @@ export default function Navbar() {
                 fill
                 className="object-contain"
                 priority
+                sizes="40px"
               />
             </div>
             <span className="text-2xl font-black tracking-tight text-black hidden sm:block">
@@ -69,33 +78,32 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Search Bar & Sub-categories */}
-          <div className="flex-1 max-w-2xl hidden md:flex flex-col gap-2">
-            <form 
+          {/* Search Bar */}
+          <div className="flex-1 max-w-2xl hidden md:flex flex-col gap-1.5">
+            <form
               onSubmit={handleSearch}
-              className="relative w-full"
+              className="relative w-full group"
             >
               <input
                 type="text"
-                placeholder="Search for products..."
+                placeholder="Search for premium products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-11 pl-4 pr-12 border-2 border-black rounded-sm focus:outline-none text-sm transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+                className="w-full h-11 pl-4 pr-12 border border-gray-200 rounded-sm focus:outline-none focus:border-black text-sm text-black transition-all shadow-sm group-hover:shadow-md"
               />
-              <button 
+              <button
                 type="submit"
-                className="absolute right-0 top-0 h-full w-12 flex items-center justify-center bg-black text-white hover:bg-gray-800 transition-colors"
+                className="absolute right-0 top-0 h-full w-12 flex items-center justify-center bg-black text-white hover:bg-gray-800 transition-colors rounded-r-sm"
                 aria-label="Search"
               >
-                <Search size={20} />
+                <Search size={18} />
               </button>
             </form>
-            
           </div>
 
           {/* Icons/Account */}
           <div className="flex items-center gap-6 shrink-0">
-            <button 
+            <button
               onClick={() => {
                 const query = prompt("Search for products:");
                 if (query) router.push(`/shop?search=${encodeURIComponent(query)}`);
@@ -104,22 +112,28 @@ export default function Navbar() {
             >
               <Search size={24} />
             </button>
-            
-            <Link href="/login" className="flex items-center gap-3 hover:text-black text-gray-600 transition-colors group">
+
+            <Link href={user ? "/profile" : "/login"} className="flex items-center gap-3 hover:text-black text-gray-600 transition-colors group">
               <div className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center group-hover:bg-gray-50">
                 <User size={20} />
               </div>
               <div className="hidden lg:block">
-                <p className="text-[10px] uppercase font-bold text-gray-400 leading-none mb-1">Sign In</p>
-                <p className="text-xs font-bold text-black leading-none">Your Account</p>
+                <p className="text-[10px] uppercase font-bold text-gray-400 leading-none mb-1">
+                  {user ? "My Account" : "Sign In"}
+                </p>
+                <p className="text-xs font-bold text-black leading-none">
+                  {user ? user.name?.split(" ")[0] : "Your Account"}
+                </p>
               </div>
             </Link>
 
             <Link href="/cart" className="relative text-black hover:scale-110 transition-transform">
               <ShoppingCart size={26} />
-              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
-                0
-              </span>
+              {cartCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
+                  {cartCount > 9 ? "9+" : cartCount}
+                </span>
+              )}
             </Link>
 
             <button
@@ -147,7 +161,7 @@ export default function Navbar() {
               </Link>
             ))}
           </div>
-          
+
           <div className="flex items-center gap-2 text-black">
              <Phone size={18} className="text-emerald-500" />
              <div className="flex flex-col">

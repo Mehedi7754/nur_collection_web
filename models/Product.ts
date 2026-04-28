@@ -9,6 +9,7 @@ const ProductSchema = new Schema(
     compareAtPrice: { type: Number },
     category: { type: Schema.Types.ObjectId, ref: "Category", required: true },
     images: [{ type: String, required: true }],
+    imagePublicIds: [{ type: String }],
     sizes: [{ type: String }],
     colors: [{ type: String }],
     stock: { type: Number, required: true, default: 0 },

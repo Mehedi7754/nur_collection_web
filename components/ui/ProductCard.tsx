@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ShoppingCart, Heart, Search } from "lucide-react";
+import { ShoppingCart, Heart, Search, ChevronRight } from "lucide-react";
 
 export interface Product {
   _id: string;
@@ -39,6 +39,7 @@ export default function ProductCard({ product }: { product: Product }) {
           src={product.images[0]}
           alt={product.name}
           fill
+          sizes="(max-width: 768px) 50vw, 25vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         
@@ -59,10 +60,22 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
 
-      <div className="p-4 flex flex-col h-full">
+      <div className="p-4 flex flex-col h-full bg-white relative">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full uppercase tracking-tighter border border-emerald-100">
+            {product.stock > 0 ? "In Stock" : "Out of Stock"}
+          </span>
+          <div className="flex items-center gap-1">
+             {[1,2,3,4,5].map((s) => (
+               <div key={s} className={`w-1.5 h-1.5 rounded-full ${s <= 4 ? "bg-black" : "bg-gray-200"}`} />
+             ))}
+          </div>
+        </div>
+
         <Link href={`/product/${product.slug}`} className="block mb-2">
           <h3 className="text-xs lg:text-sm font-bold text-gray-800 line-clamp-2 leading-tight group-hover:text-black transition-colors">{product.name}</h3>
         </Link>
+        
         <div className="flex items-center gap-2 mb-4">
           <span className="text-sm lg:text-base font-black text-black">BDT {product.price}</span>
           {product.compareAtPrice && (
@@ -70,8 +83,14 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </div>
         
-        <button className="w-full bg-black text-white py-2.5 text-[10px] font-black tracking-widest uppercase hover:bg-gray-800 transition-colors mt-auto rounded-sm">
-          Buy Now
+        <button 
+          onClick={(e) => {
+            e.preventDefault();
+            window.location.href = `/product/${product.slug}`;
+          }}
+          className="w-full bg-black text-white py-3.5 text-[10px] font-black tracking-[0.2em] uppercase hover:bg-gray-800 transition-all mt-auto rounded-xl active:scale-95 shadow-lg flex items-center justify-center gap-2 group/btn"
+        >
+          Buy Now <ChevronRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
         </button>
       </div>
     </motion.div>

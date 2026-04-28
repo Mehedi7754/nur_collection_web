@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <h4 className="text-black font-black mb-8 text-xs uppercase tracking-[0.2em]">Quick Links</h4>
             <ul className="space-y-4">
-              {['Shop All', 'New Arrivals', 'Featured Products', 'Categories', 'Size Guide'].map((item) => (
+              {['Shop All', 'New Arrivals', 'Featured Products'].map((item) => (
                 <li key={item}>
                   <Link href="/shop" className="text-gray-500 text-sm font-bold hover:text-black transition-colors uppercase tracking-wider">{item}</Link>
                 </li>
@@ -54,15 +54,15 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex gap-3 text-gray-500 text-sm font-bold">
                 <Phone size={18} className="text-black" />
-                <span>+880 9638 090000</span>
+                <span>+880171810039</span>
               </li>
               <li className="flex gap-3 text-gray-500 text-sm font-bold">
                 <Mail size={18} className="text-black" />
-                <span>info@nurcollection.com</span>
+                <span>hasiburrahman@gmail.com</span>
               </li>
               <li className="flex gap-3 text-gray-500 text-sm font-bold">
                 <MapPin size={18} className="text-black" />
-                <span>Dhaka, Bangladesh</span>
+                <span>Bamundi,Gangni, Bangladesh</span>
               </li>
             </ul>
           </div>
