@@ -80,7 +80,6 @@ function LoginForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full bg-gray-50 border border-gray-200 text-black pl-12 pr-4 h-14 outline-none focus:border-black focus:bg-white transition-all rounded-xl text-sm"
-                placeholder="name@example.com"
               />
             </div>
           </div>

@@ -14,9 +14,6 @@ export default function Home() {
       <PromoSection />
       <PoloSection />
       <ShirtSection />
-      
-      {/* Brands / Values Section */}
-      
     </div>
   );
 }
