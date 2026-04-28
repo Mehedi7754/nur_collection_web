@@ -29,7 +29,7 @@ const categories = [
   {
     name: "POLO SHIRT",
     slug: "polo",
-    image: "/assets/images/catagory4.jpeg",
+    image: "/assets/images/catagory45.jpeg",
   },
   {
     name: "PANT & TROUSER",

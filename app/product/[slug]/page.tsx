@@ -26,6 +26,10 @@ export default function ProductDetailsPage() {
     async function fetchProduct() {
       try {
         const res = await fetch(`/api/products/${slug}`);
+        if (!res.ok) {
+          setProduct(null);
+          return;
+        }
         const data = await res.json();
         setProduct(data);
         if (data.sizes?.length > 0) setSelectedSize(data.sizes[0]);
